@@ -3,22 +3,74 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My Map Site</title>
+  <title>Nightreign Interactive Map</title>
+
+  <style>
+    /* 基础重置 */
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #111;
+      color: #fff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+
+    /* 整体布局：左右 */
+    .layout {
+      display: flex;
+      height: 100vh;        /* 整个视口高度 */
+      overflow: hidden;    /* 禁止页面滚动 */
+    }
+
+    /* 左侧：地图区 */
+    .map-area {
+      flex: 0 0 70%;        /* 占 70% 宽度，可调 */
+      display: flex;
+      align-items: center; /* 垂直居中图片 */
+      justify-content: center;
+      background: #0b0b0b;
+      border-right: 1px solid #222;
+    }
+
+    .map-area img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain; /* 等比例缩小，完整显示 */
+      display: block;
+    }
+
+    /* 右侧：详情区 */
+    .info-area {
+      flex: 0 0 30%;        /* 占 30% 宽度，可调 */
+      padding: 16px;
+      background: #111;
+    }
+
+    .info-area h2 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+    }
+
+    .info-area p {
+      margin: 0;
+      opacity: 0.75;
+      font-size: 14px;
+    }
+  </style>
 </head>
-<body style="margin:0;background:#111;color:#fff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;">
-  <div style="padding:12px 16px;border-bottom:1px solid #222;">
-    <div style="font-weight:700;">Nightreign Interactive Map</div>
-    <div style="opacity:.75;font-size:14px;">Stage 2: static image</div>
+
+<body>
+  <div class="layout">
+    <!-- 左：地图 -->
+    <div class="map-area">
+      <img src="assets/map/map.png" alt="map">
+    </div>
+
+    <!-- 右：详情 -->
+    <div class="info-area">
+      <h2>详情</h2>
+      <p>请选择地图上的一个点</p>
+    </div>
   </div>
-
-  <div style="padding:12px 16px;">
-    <img
-      src="assets/map/map.png"
-      alt="map"
-      style="max-width:100%;height:auto;border:1px solid #222;border-radius:8px;display:block;"
-    />
-  </div>
-</body>
-
-</html>
-
+</
